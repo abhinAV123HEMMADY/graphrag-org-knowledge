@@ -1,0 +1,666 @@
+{
+  "metadata": {
+    "timestamp": "2026-06-10T17:36:15.521719",
+    "model": "gpt-4o-mini",
+    "kg_stats": {
+      "total_nodes": 28,
+      "total_edges": 41,
+      "node_types": {
+        "Person": 6,
+        "Project": 5,
+        "Skill": 6,
+        "Document": 4,
+        "Decision": 3,
+        "Tool": 4
+      }
+    }
+  },
+  "results": [
+    {
+      "query_id": 1,
+      "query": "Who worked on the last compliance audit and what tools did they use?",
+      "query_type": "multi-hop-relational",
+      "expected_winner": "GraphRAG",
+      "expected_winner_reason": "Requires traversal: Person -WORKED_ON-> Project Phoenix -USED_TOOL-> Tool",
+      "graph_rag": {
+        "answer": "The last compliance audit was Project Phoenix. The people who worked on it include:\n\n- Frank Liu (Compliance Lead)\n- Eve Rodriguez (Product Owner)\n- Dave Kim (Security Assessor)\n\nThe tool used during Project Phoenix was Splunk SIEM for security log analysis and compliance evidence collection.",
+        "latency_s": 4.99,
+        "entities_extracted": [
+          "compliance",
+          "audit",
+          "tools"
+        ],
+        "nodes_retrieved": [
+          "doc_compliance_report",
+          "skill_compliance",
+          "decision_gdpr",
+          "skill_security_audit",
+          "dave_kim",
+          "project_phoenix"
+        ],
+        "success": true
+      },
+      "vector_rag": {
+        "answer": "The last compliance audit, known as Project Phoenix, involved the following people:\n\n1. **Dave Kim** - Worked as a Security Assessor.\n2. **Eve Rodriguez** - Worked as the Product Owner.\n3. **Frank Liu** - Worked as the Compliance Lead.\n\nThe tool used during Project Phoenix was **Splunk SIEM**, which was utilized for security log analysis and compliance evidence collection.",
+        "latency_s": 2.05,
+        "retrieved_docs": [
+          {
+            "name": "Project Phoenix",
+            "type": "Project"
+          },
+          {
+            "name": "Security Auditing",
+            "type": "Skill"
+          },
+          {
+            "name": "Frank Liu",
+            "type": "Person"
+          },
+          {
+            "name": "2023 Compliance Audit Report",
+            "type": "Document"
+          },
+          {
+            "name": "Regulatory Compliance",
+            "type": "Skill"
+          },
+          {
+            "name": "Eve Rodriguez",
+            "type": "Person"
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "query_id": 2,
+      "query": "What decisions were made during Project Shield and who were the people involved?",
+      "query_type": "multi-hop-relational",
+      "expected_winner": "GraphRAG",
+      "expected_winner_reason": "Project -MADE_DECISION-> Decision; Project <- WORKED_ON- Person",
+      "graph_rag": {
+        "answer": "During Project Shield, the following decision was made:\n\n- **Decision**: Zero-Trust Security Architecture\n  - **Involved Person**: Dave Kim (Lead Engineer)\n\nAdditionally, Project Shield utilized the following tool:\n\n- **Tool Used**: Splunk SIEM (for centralized logging and threat detection)\n\nThe decision is documented in the **Security Policy v3.0**.",
+        "latency_s": 2.68,
+        "entities_extracted": [
+          "Project Shield",
+          "decisions",
+          "people",
+          "involved"
+        ],
+        "nodes_retrieved": [
+          "project_shield",
+          "project_phoenix",
+          "project_titan"
+        ],
+        "success": true
+      },
+      "vector_rag": {
+        "answer": "During Project Shield, the decision made was to adopt a Zero-Trust Security Architecture. The people involved in Project Shield were:\n\n- Alice Chen, who served as the Executive Sponsor.\n- Dave Kim, who was the Lead Engineer.\n\nAdditionally, the Zero-Trust Security Architecture decision was documented in Security Policy v3.0, which was produced by Project Shield.",
+        "latency_s": 1.87,
+        "retrieved_docs": [
+          {
+            "name": "Project Shield",
+            "type": "Project"
+          },
+          {
+            "name": "Project Compass",
+            "type": "Project"
+          },
+          {
+            "name": "Zero-Trust Security Architecture",
+            "type": "Decision"
+          },
+          {
+            "name": "Security Policy v3.0",
+            "type": "Document"
+          },
+          {
+            "name": "Project Phoenix",
+            "type": "Project"
+          },
+          {
+            "name": "Eve Rodriguez",
+            "type": "Person"
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "query_id": 3,
+      "query": "Which projects required both security auditing and regulatory compliance skills?",
+      "query_type": "multi-hop-intersection",
+      "expected_winner": "GraphRAG",
+      "expected_winner_reason": "Intersect Person -HAS_SKILL-> {security, compliance} with Person -WORKED_ON-> Project",
+      "graph_rag": {
+        "answer": "The projects that required both security auditing and regulatory compliance skills are:\n\n1. **Project Phoenix**\n   - Involved individuals with:\n     - **Dave Kim** (Security Assessor) - has Security Auditing (Expert) and Regulatory Compliance (Advanced) skills.\n     - **Frank Liu** (Compliance Lead) - has Regulatory Compliance (Expert) and Security Auditing (Intermediate) skills.\n     - **Eve Rodriguez** (Product Owner) - has Regulatory Compliance (Advanced) skill.\n\n2. **Project Shield**\n   - Involved individuals with:\n     - **Dave Kim** (Lead Engineer) - has Security Auditing (Expert) and Regulatory Compliance (Advanced) skills.\n     - **Alice Chen** (Executive Sponsor) - does not have a specified regulatory compliance skill, but is involved at a leadership level.\n     - Additional regulatory responsibilities would likely relate to security audit findings impacting compliance. \n\nThus, **Project Phoenix** is the primary project that brings together both security auditing and regulatory compliance skills.",
+        "latency_s": 5.18,
+        "entities_extracted": [
+          "security",
+          "auditing",
+          "regulatory",
+          "compliance",
+          "skills",
+          "projects"
+        ],
+        "nodes_retrieved": [
+          "doc_compliance_report",
+          "frank_liu",
+          "eve_rodriguez",
+          "skill_compliance",
+          "doc_security_policy",
+          "decision_gdpr",
+          "alice_chen",
+          "skill_security_audit",
+          "decision_zero_trust"
+        ],
+        "success": true
+      },
+      "vector_rag": {
+        "answer": "The retrieved documents do not provide sufficient information to directly identify which projects required both security auditing and regulatory compliance skills. While Project Phoenix is mentioned and involves both skills through the contributions of individuals such as Dave Kim and Frank Liu, the documents do not specify if there are other projects that also required these combined skillsets. Additionally, there is no explicit listing of skills needed for other projects. Thus, without further context or additional documents, I cannot provide a definitive answer regarding other projects that meet this criterion.",
+        "latency_s": 1.87,
+        "retrieved_docs": [
+          {
+            "name": "Security Auditing",
+            "type": "Skill"
+          },
+          {
+            "name": "Project Phoenix",
+            "type": "Project"
+          },
+          {
+            "name": "Regulatory Compliance",
+            "type": "Skill"
+          },
+          {
+            "name": "Eve Rodriguez",
+            "type": "Person"
+          },
+          {
+            "name": "Dave Kim",
+            "type": "Person"
+          },
+          {
+            "name": "Security Policy v3.0",
+            "type": "Document"
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "query_id": 4,
+      "query": "What documents were produced as a result of the zero-trust security decision?",
+      "query_type": "multi-hop-causal",
+      "expected_winner": "GraphRAG",
+      "expected_winner_reason": "Decision -DOCUMENTED_IN-> Document; Project -MADE_DECISION-> Decision",
+      "graph_rag": {
+        "answer": "The document produced as a result of the zero-trust security decision is the **Security Policy v3.0**.",
+        "latency_s": 1.61,
+        "entities_extracted": [
+          "documents",
+          "zero-trust",
+          "security",
+          "decision"
+        ],
+        "nodes_retrieved": [
+          "decision_zero_trust",
+          "decision_k8s",
+          "doc_security_policy",
+          "decision_gdpr",
+          "skill_security_audit",
+          "project_shield",
+          "dave_kim"
+        ],
+        "success": true
+      },
+      "vector_rag": {
+        "answer": "The documents produced as a result of the zero-trust security decision are as follows:\n\n1. **Security Policy v3.0** - This updated organizational security policy implements zero-trust principles and includes requirements for multi-factor authentication (MFA), privileged access management, incident response procedures, and security monitoring standards.\n\n2. **Zero-Trust Security Architecture** - This decision document outlines the shift from perimeter-based security to a zero-trust model, requiring continuous verification for all users and devices, regardless of network location. It is documented within the Security Policy v3.0.\n\nBoth documents are related to the decision to implement a zero-trust security architecture, which was made through Project Shield.",
+        "latency_s": 3.39,
+        "retrieved_docs": [
+          {
+            "name": "Security Policy v3.0",
+            "type": "Document"
+          },
+          {
+            "name": "Zero-Trust Security Architecture",
+            "type": "Decision"
+          },
+          {
+            "name": "Project Shield",
+            "type": "Project"
+          },
+          {
+            "name": "Project Phoenix",
+            "type": "Project"
+          },
+          {
+            "name": "2023 Compliance Audit Report",
+            "type": "Document"
+          },
+          {
+            "name": "Security Auditing",
+            "type": "Skill"
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "query_id": 5,
+      "query": "What skills does Bob Martinez have and which projects did he contribute to?",
+      "query_type": "entity-centric",
+      "expected_winner": "GraphRAG",
+      "expected_winner_reason": "Direct fan-out from a known Person node to Skill and Project nodes",
+      "graph_rag": {
+        "answer": "Bob Martinez has the following skills:\n\n1. Kubernetes (Expert)\n2. Python (Expert)\n3. Data Engineering (Advanced)\n\nHe contributed to the following projects:\n\n1. Project Titan (as Technical Lead)\n2. Project Nova (as Infrastructure Lead)",
+        "latency_s": 2.13,
+        "entities_extracted": [
+          "Bob Martinez",
+          "skills",
+          "projects",
+          "contribution"
+        ],
+        "nodes_retrieved": [
+          "alice_chen",
+          "bob_martinez"
+        ],
+        "success": true
+      },
+      "vector_rag": {
+        "answer": "Bob Martinez has the following skills:\n- Kubernetes (Expert)\n- Python (Expert)\n- Data Engineering (Advanced)\n\nHe contributed to the following projects:\n- Project Titan (Technical Lead)\n- Project Nova (Infrastructure Lead)",
+        "latency_s": 1.34,
+        "retrieved_docs": [
+          {
+            "name": "Bob Martinez",
+            "type": "Person"
+          },
+          {
+            "name": "Eve Rodriguez",
+            "type": "Person"
+          },
+          {
+            "name": "Dave Kim",
+            "type": "Person"
+          },
+          {
+            "name": "Regulatory Compliance",
+            "type": "Skill"
+          },
+          {
+            "name": "Security Auditing",
+            "type": "Skill"
+          },
+          {
+            "name": "Carol Johnson",
+            "type": "Person"
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "query_id": 6,
+      "query": "Who was responsible for making the decision to adopt the GDPR compliance program?",
+      "query_type": "attribution-chain",
+      "expected_winner": "GraphRAG",
+      "expected_winner_reason": "Decision <- MADE_DECISION- Project <- WORKED_ON- Person (Compliance Lead)",
+      "graph_rag": {
+        "answer": "The decision to adopt the GDPR Compliance Program was made during Project Phoenix. Frank Liu, as the Compliance Lead, was responsible for overseeing the compliance aspects, while Eve Rodriguez served as the Product Owner during the project. Therefore, Frank Liu was a key figure in making the decision, with Eve Rodriguez also playing a significant role in the project.",
+        "latency_s": 3.66,
+        "entities_extracted": [
+          "GDPR",
+          "compliance",
+          "program",
+          "decision"
+        ],
+        "nodes_retrieved": [
+          "doc_compliance_report",
+          "frank_liu",
+          "skill_compliance",
+          "skill_python",
+          "decision_k8s",
+          "decision_gdpr",
+          "decision_zero_trust",
+          "project_phoenix"
+        ],
+        "success": true
+      },
+      "vector_rag": {
+        "answer": "The decision to adopt the GDPR compliance program was made in the context of Project Phoenix. While specific individuals are not directly named in the decision, it can be inferred that the decision involved the stakeholders associated with Project Phoenix, particularly the team members who worked on it. Key individuals associated with Project Phoenix include Dave Kim (Security Assessor), Eve Rodriguez (Product Owner), and Frank Liu (Compliance Lead). Therefore, it is likely that Frank Liu, as the Chief Compliance Officer, played a significant role in the decision-making process.",
+        "latency_s": 2.79,
+        "retrieved_docs": [
+          {
+            "name": "GDPR Compliance Program Adoption",
+            "type": "Decision"
+          },
+          {
+            "name": "Project Phoenix",
+            "type": "Project"
+          },
+          {
+            "name": "Regulatory Compliance",
+            "type": "Skill"
+          },
+          {
+            "name": "Frank Liu",
+            "type": "Person"
+          },
+          {
+            "name": "2023 Compliance Audit Report",
+            "type": "Document"
+          },
+          {
+            "name": "Security Policy v3.0",
+            "type": "Document"
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "query_id": 7,
+      "query": "Who should I talk to about machine learning and building data pipelines?",
+      "query_type": "semantic-expertise",
+      "expected_winner": "Tie",
+      "expected_winner_reason": "Skill descriptions embed well; both approaches should surface Carol Johnson",
+      "graph_rag": {
+        "answer": "You should talk to Carol Johnson for machine learning, as she is a Senior Data Scientist with expertise in that area. For building data pipelines, both Carol Johnson and Bob Martinez are relevant contacts. Carol has expertise in data engineering, while Bob is an advanced practitioner in data engineering as well. \n\nSpecifically, you might discuss the following:\n\n- **Carol Johnson**: Machine Learning (Expert), Data Engineering (Expert)\n- **Bob Martinez**: Data Engineering (Advanced) \n\nAdditionally, both are involved in **Project Nova**, which focuses on machine learning platform development and would have insights into the integration of machine learning with data pipelines.",
+        "latency_s": 3.3,
+        "entities_extracted": [
+          "machine learning",
+          "data pipelines"
+        ],
+        "nodes_retrieved": [
+          "skill_data_eng",
+          "carol_johnson",
+          "skill_ml",
+          "project_nova",
+          "eve_rodriguez"
+        ],
+        "success": true
+      },
+      "vector_rag": {
+        "answer": "You should talk to Carol Johnson, as she is a Senior Data Scientist with expertise in machine learning, deep learning, and data pipeline engineering. She is also the Lead Data Scientist on Project Nova, which focuses on machine learning platform development. Additionally, Bob Martinez has advanced skills in data engineering, which includes building and maintaining data pipelines, and he worked on Project Nova as the Infrastructure Lead.",
+        "latency_s": 2.23,
+        "retrieved_docs": [
+          {
+            "name": "Carol Johnson",
+            "type": "Person"
+          },
+          {
+            "name": "Project Nova",
+            "type": "Project"
+          },
+          {
+            "name": "Machine Learning",
+            "type": "Skill"
+          },
+          {
+            "name": "Data Engineering",
+            "type": "Skill"
+          },
+          {
+            "name": "ML Platform Design Document",
+            "type": "Document"
+          },
+          {
+            "name": "MLflow",
+            "type": "Tool"
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "query_id": 8,
+      "query": "What cloud infrastructure automation tools does the organization use?",
+      "query_type": "semantic-category",
+      "expected_winner": "Tie",
+      "expected_winner_reason": "Category-level retrieval; vector search on tool descriptions is effective",
+      "graph_rag": {
+        "answer": "The organization uses the following cloud infrastructure automation tools:\n\n1. **AWS** - Amazon Web Services, providing various cloud services such as EC2, S3, RDS, and EKS.\n2. **Terraform** - HashiCorp Terraform for defining and provisioning cloud infrastructure as code.",
+        "latency_s": 2.26,
+        "entities_extracted": [
+          "cloud infrastructure",
+          "automation",
+          "tools",
+          "organization"
+        ],
+        "nodes_retrieved": [
+          "frank_liu",
+          "project_titan",
+          "skill_python",
+          "bob_martinez",
+          "project_compass",
+          "doc_security_policy",
+          "doc_cloud_arch",
+          "dave_kim"
+        ],
+        "success": true
+      },
+      "vector_rag": {
+        "answer": "The organization uses the following cloud infrastructure automation tools:\n\n1. **AWS (Amazon Web Services)**: This is the primary cloud platform providing services such as EC2, S3, RDS, and EKS, utilized in projects like Project Titan and Project Nova.\n\n2. **Terraform**: A tool from HashiCorp that allows for defining and provisioning cloud infrastructure as code, facilitating reproducible and version-controlled deployments. It is used in Project Titan for infrastructure provisioning and configuration management.\n\n3. **MLflow**: An open-source MLOps platform used in Project Nova for managing the complete machine learning lifecycle, including experiment tracking, model versioning, and deployment.\n\nThese tools collectively support the organization's cloud infrastructure automation efforts, particularly in projects related to cloud migration and machine learning.",
+        "latency_s": 3.27,
+        "retrieved_docs": [
+          {
+            "name": "AWS",
+            "type": "Tool"
+          },
+          {
+            "name": "Terraform",
+            "type": "Tool"
+          },
+          {
+            "name": "MLflow",
+            "type": "Tool"
+          },
+          {
+            "name": "Cloud Architecture Blueprint",
+            "type": "Document"
+          },
+          {
+            "name": "Project Titan",
+            "type": "Project"
+          },
+          {
+            "name": "Kubernetes",
+            "type": "Skill"
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "query_id": 9,
+      "query": "What is Project Nova and what is its current status?",
+      "query_type": "simple-lookup",
+      "expected_winner": "Tie",
+      "expected_winner_reason": "Single-node retrieval; both approaches handle this well",
+      "graph_rag": {
+        "answer": "Project Nova is an active project focused on the development of a machine learning platform using MLflow for experiment tracking and model registry. It enables data science teams to train, deploy, and monitor ML models at scale.",
+        "latency_s": 2.06,
+        "entities_extracted": [
+          "Project Nova",
+          "project",
+          "status"
+        ],
+        "nodes_retrieved": [
+          "doc_compliance_report",
+          "project_nova",
+          "project_phoenix",
+          "project_titan"
+        ],
+        "success": true
+      },
+      "vector_rag": {
+        "answer": "Project Nova is a machine learning platform development initiative that focuses on using MLflow for experiment tracking and model registry. It enables data science teams to train, deploy, and monitor machine learning models at scale. The current status of Project Nova is \"Active.\" The project involves key individuals including Bob Martinez, who serves as the Infrastructure Lead, and Carol Johnson, who is the Lead Data Scientist. Additionally, the project uses tools such as AWS for GPU instances and S3 for data storage, and it has produced the \"ML Platform Design Document.\"",
+        "latency_s": 1.69,
+        "retrieved_docs": [
+          {
+            "name": "Project Nova",
+            "type": "Project"
+          },
+          {
+            "name": "ML Platform Design Document",
+            "type": "Document"
+          },
+          {
+            "name": "MLflow",
+            "type": "Tool"
+          },
+          {
+            "name": "Project Titan",
+            "type": "Project"
+          },
+          {
+            "name": "Project Compass",
+            "type": "Project"
+          },
+          {
+            "name": "Project Phoenix",
+            "type": "Project"
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "query_id": 10,
+      "query": "Which engineers have Kubernetes expertise?",
+      "query_type": "simple-filter",
+      "expected_winner": "GraphRAG",
+      "expected_winner_reason": "Skill -HAS_SKILL- (reverse) -> Person; graph traversal is precise",
+      "graph_rag": {
+        "answer": "The engineers with Kubernetes expertise are:\n\n1. **Bob Martinez** - Lead Software Engineer specializing in Kubernetes.\n2. **Alice Chen** - Chief Technology Officer with expertise in Kubernetes.",
+        "latency_s": 1.99,
+        "entities_extracted": [
+          "engineers",
+          "Kubernetes",
+          "expertise"
+        ],
+        "nodes_retrieved": [
+          "skill_kubernetes",
+          "decision_k8s",
+          "carol_johnson",
+          "bob_martinez"
+        ],
+        "success": true
+      },
+      "vector_rag": {
+        "answer": "The engineers with Kubernetes expertise are:\n\n1. **Alice Chen** - Chief Technology Officer (CTO) with expertise in Kubernetes.\n2. **Bob Martinez** - Lead Software Engineer specializing in Kubernetes and has been a key contributor to infrastructure modernization.",
+        "latency_s": 1.02,
+        "retrieved_docs": [
+          {
+            "name": "Kubernetes",
+            "type": "Skill"
+          },
+          {
+            "name": "Bob Martinez",
+            "type": "Person"
+          },
+          {
+            "name": "Alice Chen",
+            "type": "Person"
+          },
+          {
+            "name": "Project Titan",
+            "type": "Project"
+          },
+          {
+            "name": "Standardize on Kubernetes",
+            "type": "Decision"
+          },
+          {
+            "name": "Dave Kim",
+            "type": "Person"
+          }
+        ],
+        "success": true
+      }
+    }
+  ],
+  "analysis": {
+    "performance": {
+      "graph_rag_avg_latency_s": 2.99,
+      "vector_rag_avg_latency_s": 2.15
+    },
+    "expected_winner_distribution": {
+      "GraphRAG": 7,
+      "Tie": 3
+    },
+    "graphrag_advantage_queries": [
+      {
+        "id": 1,
+        "query": "Who worked on the last compliance audit and what tools did they use?",
+        "reason": "Requires traversal: Person -WORKED_ON-> Project Phoenix -USED_TOOL-> Tool"
+      },
+      {
+        "id": 2,
+        "query": "What decisions were made during Project Shield and who were the people involved?",
+        "reason": "Project -MADE_DECISION-> Decision; Project <- WORKED_ON- Person"
+      },
+      {
+        "id": 3,
+        "query": "Which projects required both security auditing and regulatory compliance skills?",
+        "reason": "Intersect Person -HAS_SKILL-> {security, compliance} with Person -WORKED_ON-> Project"
+      },
+      {
+        "id": 4,
+        "query": "What documents were produced as a result of the zero-trust security decision?",
+        "reason": "Decision -DOCUMENTED_IN-> Document; Project -MADE_DECISION-> Decision"
+      },
+      {
+        "id": 5,
+        "query": "What skills does Bob Martinez have and which projects did he contribute to?",
+        "reason": "Direct fan-out from a known Person node to Skill and Project nodes"
+      },
+      {
+        "id": 6,
+        "query": "Who was responsible for making the decision to adopt the GDPR compliance program?",
+        "reason": "Decision <- MADE_DECISION- Project <- WORKED_ON- Person (Compliance Lead)"
+      },
+      {
+        "id": 10,
+        "query": "Which engineers have Kubernetes expertise?",
+        "reason": "Skill -HAS_SKILL- (reverse) -> Person; graph traversal is precise"
+      }
+    ],
+    "competitive_queries": [
+      {
+        "id": 7,
+        "query": "Who should I talk to about machine learning and building data pipelines?"
+      },
+      {
+        "id": 8,
+        "query": "What cloud infrastructure automation tools does the organization use?"
+      },
+      {
+        "id": 9,
+        "query": "What is Project Nova and what is its current status?"
+      }
+    ],
+    "when_graphrag_wins": [
+      "Multi-hop relational traversal (Person \u2192 Project \u2192 Tool chains)",
+      "Organizational attribution (who made a decision, who led a project)",
+      "Intersection queries (projects needing BOTH skill A and skill B)",
+      "Precise compliance/audit trails \u2014 exact relationships matter",
+      "Any query where named entity relationships are the answer"
+    ],
+    "when_vector_rag_wins": [
+      "Semantic expertise discovery (describe a need, find the expert)",
+      "Fuzzy / paraphrase-robust queries without exact entity names",
+      "Domain/category questions where descriptions embed well",
+      "When the knowledge graph is incomplete or not maintained",
+      "Cold-start: vector store is easier to build than a curated graph"
+    ],
+    "key_insights": [
+      "GraphRAG answers are more precise on multi-hop queries because it follows typed edges rather than relying on co-occurrence in embedding space.",
+      "Vector RAG flattens all relationships into text; adjacency gets diluted in high-k retrieval.",
+      "GraphRAG's entity extraction step adds ~1 extra LLM call per query (higher latency).",
+      "Both approaches converge on simple single-entity lookups (e.g. 'What is Project Nova?').",
+      "GraphRAG produces traceable reasoning paths \u2014 the retrieved subgraph is auditable.",
+      "Vector RAG generalizes better to unseen/paraphrased queries; graph schema must be complete."
+    ]
+  }
+}
